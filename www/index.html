@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мои расходы</title>
+<style>
+:root{--ac:#3fbf8f;--hd:#2a5545;--bg:#1a1f06;--cd:#2e302a;--tx:#f2f2f2;--mu:#9a9d92;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--tx);background:transparent;border:0;border-bottom:1.5px solid var(--mu);padding:8px 2px;outline:none;width:100%}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+select option{background:#222}
+#app{max-width:480px;margin:0 auto;min-height:100%}
+.hd{background:var(--hd);border-radius:0 0 44px 44px;padding:14px 18px 6px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.top .ic{width:44px;height:44px;font-size:24px}
+.tot small{color:#cfe;font-size:15px;display:block}.tot b{font-size:32px;font-weight:600}
+.tabs{display:flex;margin-top:8px}.tabs button{flex:1;padding:10px;font-size:20px;letter-spacing:.5px;color:#9bb;font-weight:500}
+.tabs button.on{color:#fff;border-bottom:3px solid #fff}
+.card{background:var(--cd);border-radius:22px;margin:16px 12px;padding:16px 12px;position:relative}
+.pt{display:flex;justify-content:space-between}.pt button{padding:8px 6px;font-size:17px;color:#ddd}
+.pt button.on{color:var(--ac);border-bottom:3px solid var(--ac)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:14px 6px 4px;min-height:44px}
+.nav button{font-size:26px;width:44px;height:44px}.nav span{text-decoration:underline;font-size:18px;text-align:center}
+.nav .dr{display:flex;gap:10px}.nav .dr input{font-size:16px}
+.dn{position:relative;width:280px;max-width:80%;margin:0 auto}
+.dn svg{width:100%;display:block}.dn .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px}
+.plus{position:absolute;right:10px;bottom:10px;width:68px;height:68px;border-radius:50%;background:#fcc82f;color:#222;font-size:40px;line-height:1;box-shadow:0 4px 12px #0006}
+.row{display:flex;align-items:center;gap:14px;background:var(--cd);border-radius:12px;margin:0 12px 12px;padding:10px 12px;font-size:20px;text-align:left}
+.row .n{flex:1}.row .p{color:var(--mu);font-size:17px}.row .m{min-width:90px;text-align:right}
+i.ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:21px;flex:none}
+.ops{margin:-6px 12px 12px;background:#25271f;border-radius:12px;padding:4px 12px}
+.ops div{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:16px;border-bottom:1px solid #3a3c33}
+.ops div:last-child{border:0}.ops small{color:var(--mu)}.ops button{color:#e66;font-size:20px;padding:4px 10px}
+.empty{text-align:center;color:var(--mu);padding:20px}
+.ov{position:fixed;inset:0;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.ov>div{max-width:480px;margin:0 auto;padding-bottom:110px}
+.bar{background:var(--hd);border-radius:0 0 44px 44px;padding:14px 18px 22px;display:flex;align-items:center;gap:14px;font-size:20px}
+.bar button{font-size:28px;width:44px;height:44px}
+.sec{padding:0 22px;margin-top:22px}.sec>label{color:var(--mu);font-size:16px;display:block;margin-bottom:8px}
+.amt{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:20px}.amt input{width:150px;font-size:34px;text-align:center}.amt b{color:var(--ac);font-size:26px}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.ci{text-align:center;font-size:14px;cursor:pointer;border-radius:12px;padding:4px 0}.ci i.ico{width:58px;height:58px;font-size:28px;margin:0 auto 4px}
+.ci.sel{outline:2px solid var(--ac)}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chips button{padding:8px 12px;border-radius:6px;font-size:16px;text-align:center}
+.chips button.on{background:var(--ac);color:#06210f}.chips input{width:150px;font-size:16px}
+.main{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+.main button,.btn{background:var(--ac);color:#06210f;border-radius:30px;padding:16px 44px;font-size:19px;font-weight:600}
+.btn{display:inline-block;padding:12px 24px;font-size:17px}.btn.g{background:var(--cd);color:var(--tx)}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 22px;font-size:19px;border-bottom:1px solid #ffffff14;text-align:left}
+.mi span{color:var(--mu)}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-size:18px}
+.tg input{width:52px;height:30px;accent-color:var(--ac)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sw button{width:46px;height:46px;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:#fff}
+.hint{color:var(--mu);font-size:14px;line-height:1.45;margin:8px 0 0}
+input[type=range]{border:0;padding:0;accent-color:var(--ac)}
+.wg{position:relative;border-radius:22px;overflow:hidden;background:var(--cd);min-height:170px}
+.wb,.wd{position:absolute;inset:0}.wb{background-size:cover;background-position:center}
+.wc{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px}
+.wc small{color:#ddd;font-size:15px}.wc b{font-size:34px;font-weight:600}
+.wc .q{display:flex;gap:8px;align-items:flex-end}.wc .q input{flex:1;min-width:0}.wc .q select{width:120px}
+.wc .q button{background:#fcc82f;color:#222;border-radius:50%;width:44px;height:44px;font-size:26px;flex:none}
+.cr{display:flex;gap:10px;align-items:center;padding:8px 0}.cr span{flex:1}.cr button{color:#e66;font-size:20px;padding:6px 10px}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px}
+#lock input{width:200px;text-align:center;font-size:30px;letter-spacing:8px}
+.err{color:#f77;min-height:22px}
+</style></head><body>
+<div id="app"></div><div id="ov" class="ov" hidden></div><div id="lock" hidden></div>
+<script>
+const $=s=>document.querySelector(s),K='spend_v1';
+const DEF={pin:'',inc:false,theme:'green',cats:[],wbg:'',wop:100,wdim:30};
+let D={tx:[],s:{...DEF}};
+try{const r=localStorage.getItem(K);if(r){const j=JSON.parse(r);D.tx=j.tx||[];D.s={...DEF,...j.s}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const THEMES={green:['#3fbf8f','#2a5545','#1a1f06'],blue:['#4aa3f0','#24445f','#0c1722'],purple:['#a78bfa','#3d3366','#150f26'],orange:['#ff9a3c','#5e3d1c','#201508'],pink:['#f472b6','#5e2a45','#240e19']};
+const BASE=[['h','Здоровье','❤️','#f03e3e'],['l','Досуг','👛','#3dbfaa'],['d','Дом','🏠','#ff8a30'],['k','Кафе','🍴','#a98be0'],['o','Образование','🎓','#4a90e2'],['g','Подарки','🎁','#e0589a'],['p','Продукты','🛒','#6aaa3a']].map(a=>({id:a[0],n:a[1],e:a[2],c:a[3]}));
+const INC=[['z','Зарплата','💼','#3dbfaa'],['s','Подработка','🧰','#4a90e2'],['b','Подарок','🎁','#e0589a'],['x','Другое','💰','#a98be0']].map(a=>({id:a[0],n:a[1],e:a[2],c:a[3]}));
+const catsFor=t=>t=='e'?[...BASE,...D.s.cats]:INC;
+const catOf=id=>[...BASE,...D.s.cats,...INC].find(c=>c.id==id)||{n:'Удалено',e:'•',c:'#777'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,+b-1,+c)};
+const TZ='Asia/Almaty';
+const today=()=>pd(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₸';
+const lt=(d,o)=>d.toLocaleDateString('ru-RU',o);
+let st={type:'e',mode:'day',off:0,from:iso(today()),to:iso(today()),open:null};
+
+function theme(){const t=THEMES[D.s.theme]||THEMES.green,r=document.documentElement.style;r.setProperty('--ac',t[0]);r.setProperty('--hd',t[1]);r.setProperty('--bg',t[2])}
+function range(){const t=today();let a,b,l;
+ if(st.mode=='day'){a=new Date(t);a.setDate(a.getDate()+st.off);b=a;l=st.off==0?'Сегодня, '+lt(a,{day:'numeric',month:'long'})+' ('+lt(a,{weekday:'short'})+')':lt(a,{day:'numeric',month:'long',year:'numeric'})}
+ else if(st.mode=='week'){a=new Date(t);a.setDate(a.getDate()-((a.getDay()+6)%7)+7*st.off);b=new Date(a);b.setDate(a.getDate()+6);l=lt(a,{day:'numeric',month:'short'})+' – '+lt(b,{day:'numeric',month:'short'})}
+ else if(st.mode=='month'){a=new Date(t.getFullYear(),t.getMonth()+st.off,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);l=lt(a,{month:'long',year:'numeric'})}
+ else if(st.mode=='year'){a=new Date(t.getFullYear()+st.off,0,1);b=new Date(a.getFullYear(),11,31);l=a.getFullYear()+' год'}
+ else{a=pd(st.from);b=pd(st.to);l=''}
+ return{a:iso(a),b:iso(b),l}}
+const sum=(f)=>D.tx.filter(f).reduce((p,x)=>p+x.amt,0);
+
+function donut(rows,tot){
+ const C=2*Math.PI*80;let acc=0,seg='';
+ if(!tot)seg=`<circle cx="100" cy="100" r="80" fill="none" stroke="#444" stroke-width="28"/>`;
+ rows.forEach(([id,v])=>{const L=v/tot*C;seg+=`<circle cx="100" cy="100" r="80" fill="none" stroke="${catOf(id).c}" stroke-width="28" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-acc}" transform="rotate(-90 100 100)"/>`;acc+=L});
+ return`<svg viewBox="0 0 200 200">${seg}<circle cx="100" cy="100" r="58" fill="#2b2c27" stroke="#666" stroke-width="2" stroke-dasharray="6 6"/></svg>`}
+
+function render(){
+ theme();const s=D.s;if(!s.inc&&st.type=='i')st.type='e';
+ const R=range(),list=D.tx.filter(x=>x.type==st.type&&x.date>=R.a&&x.date<=R.b);
+ const by={};list.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amt);
+ const tot=list.reduce((p,x)=>p+x.amt,0),rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ const ex=sum(x=>x.type=='e'),inc=sum(x=>x.type=='i');
+ const M=[['day','День'],['week','Неделя'],['month','Месяц'],['year','Год'],['period','Период']];
+ const nav=st.mode=='period'?`<div class="nav"><div class="dr"><input type="date" value="${st.from}" onchange="st.from=this.value;render()" aria-label="С даты"><input type="date" value="${st.to}" onchange="st.to=this.value;render()" aria-label="По дату"></div></div>`
+ :`<div class="nav"><button onclick="st.off--;render()" aria-label="Назад">‹</button><span>${R.l}</span><button onclick="st.off++;render()" aria-label="Вперёд" ${st.off>=0?'disabled style="opacity:.3"':''}>›</button></div>`;
+ $('#app').innerHTML=`<div class="hd"><div class="top"><span class="ic"></span><div class="tot"><small>${s.inc?'Итого':'Потрачено всего'}</small><b>${money(s.inc?inc-ex:ex)}</b></div><button class="ic" onclick="openS('menu')" aria-label="Настройки">⚙️</button></div>
+ <div class="tabs"><button class="${st.type=='e'?'on':''}" onclick="st.type='e';st.open=null;render()">РАСХОДЫ</button>${s.inc?`<button class="${st.type=='i'?'on':''}" onclick="st.type='i';st.open=null;render()">ДОХОДЫ</button>`:''}</div></div>
+ <div class="card"><div class="pt">${M.map(m=>`<button class="${st.mode==m[0]?'on':''}" onclick="st.mode='${m[0]}';st.off=0;render()">${m[1]}</button>`).join('')}</div>${nav}
+ <div class="dn">${donut(rows,tot)}<div class="c">${money(tot)}</div></div><button class="plus" onclick="openAdd()" aria-label="Добавить">+</button></div>
+ ${rows.length?rows.map(([id,v])=>{const c=catOf(id),o=st.open==id;return`<button class="row" style="width:calc(100% - 24px)" onclick="st.open=${o?'null':`'${id}'`};render()"><i class="ico" style="background:${c.c}">${c.e}</i><span class="n">${esc(c.n)}</span><span class="p">${Math.round(v/tot*100)}%</span><span class="m">${money(v)}</span></button>`+(o?`<div class="ops">${list.filter(x=>x.cat==id).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div><span>${money(x.amt)}<br><small>${lt(pd(x.date),{day:'numeric',month:'short'})}${x.note?' · '+esc(x.note):''}</small></span><button onclick="del(${x.id})" aria-label="Удалить">✕</button></div>`).join('')}</div>`:'')}).join(''):`<div class="empty">Пока пусто. Нажмите «+», чтобы добавить ${st.type=='e'?'расход':'доход'}.</div>`}`}
+function del(id){D.tx=D.tx.filter(x=>x.id!=id);save();render()}
+
+/* добавление */
+let add={};
+function openAdd(){
+ const cs=catsFor(st.type);add={cat:cs[0].id,date:iso(today())};
+ const t=today(),ds=[0,1,2].map(i=>{const d=new Date(t);d.setDate(d.getDate()-i);return[iso(d),lt(d,{day:'2-digit',month:'2-digit'}),['сегодня','вчера','позавчера'][i]]});
+ const ov=$('#ov');ov.hidden=false;ov.innerHTML=`<div><div class="bar"><button onclick="closeOv()" aria-label="Назад">←</button><span>${st.type=='e'?'Новый расход':'Новый доход'}</span></div>
+ <div class="amt"><input id="am" type="number" inputmode="decimal" placeholder="0" aria-label="Сумма"><b>KZT</b></div>
+ <div class="sec"><label>Категория</label><div class="cg">${cs.map(c=>`<div class="ci ${c.id==add.cat?'sel':''}" data-id="${c.id}" onclick="pick(this)"><i class="ico" style="background:${c.c}">${c.e}</i>${esc(c.n)}</div>`).join('')}</div></div>
+ <div class="sec"><div class="chips">${ds.map((d,i)=>`<button class="${i?'':'on'}" data-d="${d[0]}" onclick="pickD(this.dataset.d)">${d[1]}<br>${d[2]}</button>`).join('')}<input id="dt" type="date" value="${add.date}" onchange="pickD(this.value)" aria-label="Другая дата"></div></div>
+ <div class="sec"><label>Комментарий</label><input id="nt" placeholder="Комментарий" maxlength="80"></div></div>
+ <div class="main"><button onclick="doAdd()">Добавить</button></div>`;setTimeout(()=>$('#am').focus(),50)}
+function pick(el){document.querySelectorAll('.ci').forEach(c=>c.classList.toggle('sel',c==el));add.cat=el.dataset.id}
+function pickD(v){if(!v)return;add.date=v;$('#dt').value=v;document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.d==v))}
+function doAdd(){const a=parseFloat($('#am').value);if(!(a>0)){$('#am').focus();return}
+ D.tx.push({id:Date.now(),type:st.type,amt:a,cat:add.cat,date:add.date,note:$('#nt').value.trim()});save();closeOv();render()}
+function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML=''}
+
+/* виджет */
+function wHTML(){const s=D.s,t=today(),a=new Date(t);a.setDate(a.getDate()-((a.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);
+ const w=sum(x=>x.type=='e'&&x.date>=iso(a)&&x.date<=iso(b));
+ return`<div class="wg"><div class="wb" style="${s.wbg?`background-image:url('${s.wbg}');`:''}opacity:${s.wop/100}"></div><div class="wd" style="background:rgba(0,0,0,${s.wdim/100})"></div>
+ <div class="wc"><small>Потрачено за неделю</small><b>${money(w)}</b><div class="q"><input type="number" inputmode="decimal" placeholder="Сумма" aria-label="Сумма"><select aria-label="Категория">${BASE.concat(s.cats).map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select><button onclick="wAdd(this)" aria-label="Записать">+</button></div></div></div>`}
+function wAdd(b){const q=b.parentNode,a=parseFloat(q.querySelector('input').value);if(!(a>0))return;
+ D.tx.push({id:Date.now(),type:'e',amt:a,cat:q.querySelector('select').value,date:iso(today()),note:''});save();
+ if(location.hash=='#widget')renderW();else openS('look')}
+function renderW(){theme();$('#app').innerHTML=`<div class="bar"><button onclick="location.hash=''" aria-label="Назад">←</button><span>Виджет</span></div><div class="sec">${wHTML()}<p class="hint">Добавьте эту страницу на главный экран: меню браузера → «Добавить на главный экран». Она откроется сразу с виджетом.</p></div>`}
+
+/* настройки */
+function openS(p){const ov=$('#ov'),s=D.s;ov.hidden=false;let h='',back=p=='menu'?'closeOv();render()':"openS('menu')";
+ const bar=t=>`<div class="bar"><button onclick="${back}" aria-label="Назад">←</button><span>${t}</span></div>`;
+ if(p=='menu')h=bar('Настройки')+[['pin','Код-пароль',s.pin?'включён':'выключен'],['pers','Персонализация',''],['cats','Добавить категории',''],['look','Внешний вид','']].map(m=>`<button class="mi" onclick="openS('${m[0]}')">${m[1]}<span>${m[2]||'›'}</span></button>`).join('');
+ if(p=='pin')h=bar('Код-пароль')+`<div class="sec"><label>${s.pin?'Новый пароль':'Придумайте пароль'}</label><input id="pw" type="password" inputmode="numeric" maxlength="12" placeholder="Цифры или буквы"><p class="hint">Пароль спрашивается при каждом входе. Если забудете его, придётся очистить данные сайта, и записи пропадут.</p><p><button class="btn" onclick="setPin()">Сохранить</button> ${s.pin?`<button class="btn g" onclick="D.s.pin='';save();openS('pin')">Убрать пароль</button>`:''}</p></div>`;
+ if(p=='pers')h=bar('Персонализация')+`<label class="tg">Учёт доходов<input type="checkbox" role="switch" ${s.inc?'checked':''} onchange="D.s.inc=this.checked;save()"></label><p class="hint sec">Выключено: вкладки «Доходы» нет, записываются только расходы.</p>`;
+ if(p=='cats')h=bar('Категории расходов')+`<div class="sec">${s.cats.map(c=>`<div class="cr"><i class="ico" style="background:${c.c}">${c.e}</i><span>${esc(c.n)}</span><button onclick="delCat('${c.id}')" aria-label="Удалить">✕</button></div>`).join('')||'<p class="hint">Своих категорий пока нет.</p>'}</div>
+ <div class="sec"><label>Новая категория</label><input id="cn" placeholder="Например, донат в игры" maxlength="24"><input id="ce" placeholder="Смайлик, например 🎮" maxlength="4" style="margin-top:12px"><div class="sw" style="margin-top:16px" id="cc">${['#f03e3e','#ff8a30','#fcc82f','#6aaa3a','#3dbfaa','#4a90e2','#a98be0','#e0589a'].map((c,i)=>`<button style="background:${c}" class="${i==5?'on':''}" data-c="${c}" onclick="document.querySelectorAll('#cc button').forEach(b=>b.classList.toggle('on',b==this))" aria-label="Цвет"></button>`).join('')}</div><p><button class="btn" onclick="addCat()">Добавить категорию</button></p></div>`;
+ if(p=='look')h=bar('Внешний вид')+`<div class="sec"><label>Тема</label><div class="sw">${Object.entries(THEMES).map(([k,v])=>`<button class="${s.theme==k?'on':''}" style="background:${v[0]}" onclick="D.s.theme='${k}';save();theme();openS('look')" aria-label="${k}"></button>`).join('')}</div></div>
+ <div class="sec"><label>Виджет</label>${wHTML()}
+ <p><button class="btn" onclick="$('#bgf').click()">Фон из галереи</button> ${s.wbg?`<button class="btn g" onclick="D.s.wbg='';save();openS('look')">Убрать фон</button>`:''}<input id="bgf" type="file" accept="image/*" hidden onchange="setBg(this.files[0])"></p>
+ <label style="margin-top:14px">Прозрачность фона: <b id="v1">${s.wop}%</b></label><input type="range" min="0" max="100" value="${s.wop}" oninput="D.s.wop=+this.value;save();$('#v1').textContent=this.value+'%';document.querySelector('.wb').style.opacity=this.value/100">
+ <label style="margin-top:14px">Затемнение фона: <b id="v2">${s.wdim}%</b></label><input type="range" min="0" max="90" value="${s.wdim}" oninput="D.s.wdim=+this.value;save();$('#v2').textContent=this.value+'%';document.querySelector('.wd').style.background='rgba(0,0,0,'+this.value/100+')'">
+ <p><button class="btn" onclick="closeOv();location.hash='#widget'">Открыть виджет на весь экран</button></p>
+ <p class="hint">Настоящий виджет на рабочем столе делает только нативное приложение. Здесь виджет открывается отдельной страницей, которую можно закрепить на главном экране как значок.</p></div>`;
+ ov.innerHTML='<div>'+h+'</div>'}
+function setPin(){const v=$('#pw').value.trim();if(!v)return;D.s.pin=v;save();openS('menu')}
+function addCat(){const n=$('#cn').value.trim();if(!n){$('#cn').focus();return}
+ const c=document.querySelector('#cc .on').dataset.c;D.s.cats.push({id:'c'+Date.now(),n,e:$('#ce').value.trim()||'⭐',c});save();openS('cats')}
+function delCat(id){D.s.cats=D.s.cats.filter(c=>c.id!=id);save();openS('cats')}
+function setBg(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.s.wbg=c.toDataURL('image/jpeg',.7);save();openS('look')};im.src=r.result};r.readAsDataURL(f)}
+
+/* вход и маршрут */
+function route(){location.hash=='#widget'?renderW():render()}
+function lockUI(){const l=$('#lock');if(!D.s.pin){l.hidden=true;return}
+ l.hidden=false;l.innerHTML=`<div style="font-size:48px">🔒</div><div>Введите пароль</div><input id="lp" type="password" inputmode="numeric" aria-label="Пароль"><div class="err" id="le"></div><button class="btn" onclick="unlock()">Войти</button>`;
+ $('#lp').addEventListener('keydown',e=>{if(e.key=='Enter')unlock()})}
+function unlock(){if($('#lp').value==D.s.pin){$('#lock').hidden=true}else{$('#le').textContent='Неверный пароль';$('#lp').value=''}}
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#ov').hidden&&$('#lock').hidden)route()});
+theme();lockUI();route();
+</script></body></html>
